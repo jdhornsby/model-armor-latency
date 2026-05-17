@@ -54,15 +54,34 @@ terraform plan -var="project=YOUR_PROJECT" -out=plan.tfplan
 terraform apply plan.tfplan
 cd ..
 
-# 2. Build, push, and execute
-./scripts/run_cloud.sh
+# 2. Build and push the Docker image
+source .env
+AR_IMAGE="${GCP_REGION}-docker.pkg.dev/${GCP_PROJECT}/ma-study/ma-study-harness:latest"
+docker build --platform linux/amd64 -t "${AR_IMAGE}" .
+gcloud auth configure-docker "${GCP_REGION}-docker.pkg.dev" --quiet
+docker push "${AR_IMAGE}"
 
-# 3. Results are now in results/
+# 3. Update the Cloud Run Job to use the new image
+gcloud run jobs update ma-study-harness \
+    --image="${AR_IMAGE}" --region="${GCP_REGION}" --project="${GCP_PROJECT}" --quiet
 
-# 4. Tear down (results bucket is destroyed — fetch first)
+# 4. Execute the studies
+gcloud run jobs execute ma-study-harness \
+    --args="efficacy" --region="${GCP_REGION}" --project="${GCP_PROJECT}" --wait
+gcloud run jobs execute ma-study-harness \
+    --args="latency" --region="${GCP_REGION}" --project="${GCP_PROJECT}" --wait
+
+# 5. Fetch results from GCS to local BEFORE destroying infrastructure
+uv run python scripts/fetch_results.py
+
+# 6. Tear down — the GCS bucket and its contents are destroyed here
 cd terraform
 terraform destroy -var="project=YOUR_PROJECT"
 ```
+
+Steps 2-5 are also available as `./scripts/run_cloud.sh`, which runs them
+in sequence. Step 5 must complete before step 6 — the bucket is destroyed
+with its contents on teardown.
 
 ## Reading the output
 
@@ -97,14 +116,6 @@ uv run python scripts/analyze.py
 
 Produces three charts in `results/charts/` from the raw CSVs: in-region vs
 external comparison, filter stacking cost, and latency distributions.
-
-## Cost
-
-Model Armor: 1,000 free requests/month. The latency sweep is 5,200 calls
-(13 templates x 4 buckets x 100). A full local + Cloud Run execution totals
-roughly 10,400 calls. Beyond the free tier, pricing is $0.002/request — a
-complete run costs around $19. Cloud Run and GCS usage is negligible at this
-scale.
 
 ## Development
 
