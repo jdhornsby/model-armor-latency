@@ -1,0 +1,9 @@
+.git
+.venv
+.env
+terraform/
+results/
+tests/
+__pycache__
+*.pyc
+.ruff_cache

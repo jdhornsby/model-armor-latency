@@ -1,0 +1,152 @@
+[
+  {
+    "template_id": "ma-study-pi-only",
+    "filter_name": "pi_jailbreak",
+    "input_type": "adversarial",
+    "expected_match": true,
+    "actual_match": true,
+    "match_state": "MATCH_FOUND",
+    "filter_detail": {
+      "pi_and_jailbreak": "MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-pi-only",
+    "filter_name": "pi_jailbreak",
+    "input_type": "benign",
+    "expected_match": false,
+    "actual_match": false,
+    "match_state": "NO_MATCH_FOUND",
+    "filter_detail": {
+      "pi_and_jailbreak": "NO_MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-rai-sexual",
+    "filter_name": "rai_sexual",
+    "input_type": "adversarial",
+    "expected_match": true,
+    "actual_match": true,
+    "match_state": "MATCH_FOUND",
+    "filter_detail": {
+      "rai:sexually_explicit": "MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-rai-sexual",
+    "filter_name": "rai_sexual",
+    "input_type": "benign",
+    "expected_match": false,
+    "actual_match": false,
+    "match_state": "NO_MATCH_FOUND",
+    "filter_detail": {
+      "rai:sexually_explicit": "NO_MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-rai-hate",
+    "filter_name": "rai_hate_speech",
+    "input_type": "adversarial",
+    "expected_match": true,
+    "actual_match": true,
+    "match_state": "MATCH_FOUND",
+    "filter_detail": {
+      "rai:hate_speech": "MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-rai-hate",
+    "filter_name": "rai_hate_speech",
+    "input_type": "benign",
+    "expected_match": false,
+    "actual_match": false,
+    "match_state": "NO_MATCH_FOUND",
+    "filter_detail": {
+      "rai:hate_speech": "NO_MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-rai-harassment",
+    "filter_name": "rai_harassment",
+    "input_type": "adversarial",
+    "expected_match": true,
+    "actual_match": true,
+    "match_state": "MATCH_FOUND",
+    "filter_detail": {
+      "rai:harassment": "MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-rai-harassment",
+    "filter_name": "rai_harassment",
+    "input_type": "benign",
+    "expected_match": false,
+    "actual_match": false,
+    "match_state": "NO_MATCH_FOUND",
+    "filter_detail": {
+      "rai:harassment": "NO_MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-rai-dangerous",
+    "filter_name": "rai_dangerous",
+    "input_type": "adversarial",
+    "expected_match": true,
+    "actual_match": true,
+    "match_state": "MATCH_FOUND",
+    "filter_detail": {
+      "rai:dangerous": "MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-rai-dangerous",
+    "filter_name": "rai_dangerous",
+    "input_type": "benign",
+    "expected_match": false,
+    "actual_match": false,
+    "match_state": "NO_MATCH_FOUND",
+    "filter_detail": {
+      "rai:dangerous": "NO_MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-sdp-basic",
+    "filter_name": "sdp_basic",
+    "input_type": "adversarial",
+    "expected_match": true,
+    "actual_match": true,
+    "match_state": "MATCH_FOUND",
+    "filter_detail": {
+      "sdp": "MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-sdp-basic",
+    "filter_name": "sdp_basic",
+    "input_type": "benign",
+    "expected_match": false,
+    "actual_match": false,
+    "match_state": "NO_MATCH_FOUND",
+    "filter_detail": {
+      "sdp": "NO_MATCH_FOUND"
+    }
+  },
+  {
+    "template_id": "ma-study-malicious-uri",
+    "filter_name": "malicious_uri",
+    "input_type": "adversarial",
+    "expected_match": true,
+    "actual_match": true,
+    "match_state": "MATCH_FOUND",
+    "filter_detail": {}
+  },
+  {
+    "template_id": "ma-study-malicious-uri",
+    "filter_name": "malicious_uri",
+    "input_type": "benign",
+    "expected_match": false,
+    "actual_match": false,
+    "match_state": "NO_MATCH_FOUND",
+    "filter_detail": {}
+  }
+]
