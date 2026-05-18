@@ -19,7 +19,6 @@ class LatencyRecord:
     length_bucket: int
     call_index: int
     duration_ms: float
-    truncated: bool
 
 
 @dataclass(frozen=True)
@@ -47,7 +46,7 @@ class LocalWriter:
     def write_latency(self, records: list[LatencyRecord]) -> None:
         path = self.output_dir / f"latency{self._suffix}.csv"
         with path.open("w", newline="") as f:
-            fields = ["template_id", "length_bucket", "call_index", "duration_ms", "truncated"]
+            fields = ["template_id", "length_bucket", "call_index", "duration_ms"]
             writer = csv.DictWriter(f, fieldnames=fields)
             writer.writeheader()
             for r in records:
@@ -71,7 +70,7 @@ class GCSWriter:
         buf = io.StringIO()
         writer = csv.DictWriter(
             buf,
-            fieldnames=["template_id", "length_bucket", "call_index", "duration_ms", "truncated"],
+            fieldnames=["template_id", "length_bucket", "call_index", "duration_ms"],
         )
         writer.writeheader()
         for r in records:

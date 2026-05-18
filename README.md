@@ -87,8 +87,8 @@ with its contents on teardown.
 
 `results/latency-in-region.csv` — one row per API call:
 ```
-template_id,length_bucket,call_index,duration_ms,truncated
-ma-study-pi-only,200,0,187.3,False
+template_id,length_bucket,call_index,duration_ms
+ma-study-pi-only,200,0,187.3
 ```
 
 `results/efficacy.json` — one entry per test:
@@ -103,10 +103,6 @@ ma-study-pi-only,200,0,187.3,False
   "filter_detail": {"pi_and_jailbreak": "MATCH_FOUND"}
 }
 ```
-
-The `truncated` flag indicates when input exceeded the filter's token cap (~512
-for PI/jailbreak, ~2000 for others). This is an observed service characteristic,
-not an error.
 
 ## Charts
 

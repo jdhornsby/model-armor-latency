@@ -27,17 +27,6 @@ COMBO_TEMPLATES: dict[str, str] = {
 
 ALL_TEMPLATES: dict[str, str] = {**SINGLE_FILTER_TEMPLATES, **COMBO_TEMPLATES}
 
-# Templates that include the PI/jailbreak filter (subject to 512-token cap)
-PI_TEMPLATES: set[str] = {
-    "ma-study-pi-only",
-    "ma-study-combo-pi-sexual",
-    "ma-study-combo-pi-all-rai",
-    "ma-study-combo-pi-rai-uri",
-    "ma-study-combo-pi-sdp-basic",
-    "ma-study-combo-pi-rai-sdp-basic",
-    "ma-study-combo-all",
-}
-
 
 class StudyConfig(BaseSettings):
     """Configuration loaded from environment / .env file."""
@@ -53,6 +42,3 @@ class StudyConfig(BaseSettings):
 
     def template_resource_name(self, template_id: str) -> str:
         return f"projects/{self.gcp_project}/locations/{self.gcp_region}/templates/{template_id}"
-
-    def has_pi_filter(self, template_id: str) -> bool:
-        return template_id in PI_TEMPLATES

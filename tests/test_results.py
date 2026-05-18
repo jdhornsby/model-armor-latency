@@ -14,14 +14,12 @@ class TestLocalWriterLatency:
                 length_bucket=200,
                 call_index=0,
                 duration_ms=150.5,
-                truncated=False,
             ),
             LatencyRecord(
                 template_id="ma-study-pi-only",
                 length_bucket=200,
                 call_index=1,
                 duration_ms=142.3,
-                truncated=False,
             ),
         ]
 
@@ -40,7 +38,6 @@ class TestLocalWriterLatency:
             assert rows[0]["template_id"] == "ma-study-pi-only"
             assert rows[0]["length_bucket"] == "200"
             assert float(rows[0]["duration_ms"]) == 150.5
-            assert rows[0]["truncated"] == "False"
 
 
 class TestLocalWriterEfficacy:

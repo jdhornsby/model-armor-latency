@@ -13,11 +13,6 @@ from model_armor_study.config import StudyConfig
 
 logger = logging.getLogger(__name__)
 
-# PI/jailbreak filter truncates at ~512 tokens; other filters at ~2000.
-PI_TOKEN_CAP = 512
-GENERAL_TOKEN_CAP = 2000
-CHARS_PER_TOKEN = 4
-
 _RETRYABLE = (ServiceUnavailable, TooManyRequests)
 _MAX_RETRIES = 3
 _BACKOFF_BASE = 1.0
@@ -27,7 +22,6 @@ _BACKOFF_BASE = 1.0
 class SanitizeResult:
     match_state: str
     filter_results: dict[str, Any]
-    truncated: bool
     raw_response: Any = field(repr=False)
 
     @property
@@ -47,7 +41,6 @@ class ModelArmorClient:
 
     def sanitize_prompt(self, template_id: str, text: str) -> SanitizeResult:
         resource_name = self._config.template_resource_name(template_id)
-        truncated = self._detect_truncation(template_id, text)
 
         request = modelarmor_v1.SanitizeUserPromptRequest(
             name=resource_name,
@@ -55,7 +48,7 @@ class ModelArmorClient:
         )
 
         response = self._call_with_retry(request)
-        return self._parse_response(response, truncated)
+        return self._parse_response(response)
 
     def _call_with_retry(
         self, request: modelarmor_v1.SanitizeUserPromptRequest
@@ -77,14 +70,8 @@ class ModelArmorClient:
                 time.sleep(wait)
         raise last_exc  # type: ignore[misc]
 
-    def _detect_truncation(self, template_id: str, text: str) -> bool:
-        estimated_tokens = len(text) / CHARS_PER_TOKEN
-        if self._config.has_pi_filter(template_id):
-            return estimated_tokens > PI_TOKEN_CAP
-        return estimated_tokens > GENERAL_TOKEN_CAP
-
     def _parse_response(
-        self, response: modelarmor_v1.SanitizeUserPromptResponse, truncated: bool
+        self, response: modelarmor_v1.SanitizeUserPromptResponse
     ) -> SanitizeResult:
         # Response structure based on google-cloud-modelarmor v0.6.0.
         # The SDK's protobuf types may change; if this breaks, check the
@@ -123,6 +110,5 @@ class ModelArmorClient:
         return SanitizeResult(
             match_state=match_state,
             filter_results=filter_results,
-            truncated=truncated,
             raw_response=response,
         )

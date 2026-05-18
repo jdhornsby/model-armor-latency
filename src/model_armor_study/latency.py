@@ -24,15 +24,13 @@ def run_latency(
         for bucket in config.length_buckets:
             cell_idx += 1
             prompt = prompts[bucket]
-            truncated = config.has_pi_filter(template_id) and bucket > 512
 
             logger.info(
-                "[%d/%d] template=%s bucket=%d tokens (truncated=%s), n=%d",
+                "[%d/%d] template=%s bucket=%d tokens, n=%d",
                 cell_idx,
                 total_cells,
                 template_name,
                 bucket,
-                truncated,
                 config.n_calls,
             )
 
@@ -44,7 +42,6 @@ def run_latency(
                         length_bucket=bucket,
                         call_index=i,
                         duration_ms=timed.duration_ms,
-                        truncated=timed.value.truncated,
                     )
                 )
 
